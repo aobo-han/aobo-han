@@ -1,28 +1,53 @@
-# Hi, I'm Phoenix 👋
+# Hi, I'm Aobo Han (Phoenix) 👋
 
-复旦大学计算机科学与技术拔尖强基班本科生，当前关注 **Agent / LLM 应用工程**。
+Computer Science undergraduate at **Fudan University** (拔尖强基班), focused on **LLM Agent Engineering** and **Full-Stack Software Systems**.
 
-## About me
+I care about building AI applications that are **testable, observable, and honest about their boundaries** — backed by reproducible benchmarks, automated CI, and clean engineering trade-offs.
 
-- 已完成 Hugging Face Agents Course
-- 正在从参考项目阅读转向独立实现 Agent Loop、Tool Calling 与 Evaluation
-- 使用过 Python、FastAPI、React、数据库、小程序和 Docker 等技术完成项目实践
-- 希望构建可解释、可测试、可部署的 Agent 系统
+---
 
-## Selected projects
+## Selected Projects
 
-### [agent-loop-lab](https://github.com/54123-phoenix/agent-loop-lab)
+### 1. [cat-cat-cat](https://github.com/54123-phoenix/cat-cat-cat) — Fudan Campus Cat Archive, Community & Open-Set AI Platform
+> Team Lead & Core Full-Stack Developer · 5-person team · Finals Entry
 
-无 Agent 框架的最小 Python Agent Loop 实验仓库。第一阶段聚焦工具调用、Observation、退出条件、错误处理和固定评测用例。
+- **Architecture**: `React / Vite` Web + `FastAPI / SQLAlchemy` Backend + `Taro` WeChat Mini-Program + `YOLOv8m / DINOv3` open-set visual recognition.
+- **Engineering & Verification**: Automated CI quality gates, Playwright E2E scenarios, `-48.3%` Web main bundle reduction (`509.79 kB → 263.55 kB`), controlled preprocessing ablations, and holdout evaluation with explicit scope boundaries.
+- **Demo**: [1080p Finals Showcase Release](https://github.com/54123-phoenix/cat-cat-cat/releases/tag/v2026.12.13-finals-demo)
 
-### [cat-cat-cat](https://github.com/54123-phoenix/cat-cat-cat)
+### 2. [agent-loop-lab](https://github.com/54123-phoenix/agent-loop-lab) — Framework-Free, Testable Python Agent Loop (`V0.1 → V0.10`)
+> Independent Project · Python · FastAPI · SQLite · Docker · CI
 
-5 人校园团队项目。我担任队长，参与产品与项目管理、Web 前端、FastAPI 后端、数据库、小程序、测试及工程交付；识别模型、文档和答辩由其他成员负责。
+- Built from scratch without LangChain/LangGraph across 10 incremental, documented layers:
+  - Deterministic loop & explicit stop conditions (`V0.1`)
+  - OpenAI Responses adapter & strict JSON Schema tool validation (`V0.2`)
+  - JSONL evaluation suite, async timeouts/retries & tracing (`V0.3–V0.4`)
+  - FastAPI service, SQLite append-only event history & token-budgeted `ContextManager` (`V0.5–V0.6`)
+  - Session coordination, idempotency journal, side-effect-safe retries, parallel guarded tool batches, approval budgets & explicit long-term memory (`V0.7–V0.10`)
 
-## Current focus
+### 3. [bidding-game](https://github.com/54123-phoenix/bidding-game) — Rule-First Multi-Agent Salary Negotiation Coach
+> Competition Prototype · Python · Deterministic Simulation · CI
+
+- Multi-agent HR negotiation simulator prioritizing deterministic game state, strategy trees, and what-if analysis, with optional LLM parsing and recap generation.
+
+### 4. [agent-collab-protocol](https://github.com/54123-phoenix/agent-collab-protocol) — Public RFC for Human–Agent Shared State
+> Bilingual RFC (`EN / 简体中文`) · MIT
+
+- Explores a minimal structured protocol (`facts`, `assumptions`, `decisions`, `open questions`, `risks`) for sharing project state across humans and multiple AI agents without dumping raw chat transcripts.
+
+---
+
+## Core Tech Stack
+
+- **LLM & Agents**: Agent Loop, Tool Calling, Evaluation, Structured Memory, Multi-Agent Workflows, MCP
+- **Backend & Data**: Python, FastAPI, Flask, SQLAlchemy, Pydantic, SQLite, PostgreSQL, Redis, SSE, pytest
+- **Frontend & Cross-Platform**: TypeScript, React, Vite, Taro (WeChat Mini-Program), Playwright
+- **Engineering**: Git, GitHub Actions CI, Docker, Linux / WSL2
+
+---
+
+## Current Focus
 
 ```text
-Agent Loop → Tool Calling → Evaluation → FastAPI / RAG → Observability → Deployment
+Agent Loop & Guardrails → Deterministic & Live Evals → MCP / RAG → Observability → Production Deployment
 ```
-
-目前持续补充独立实现、测试与工程复盘。项目仍在建设中，README 会同步记录已完成内容、验证结果和已知限制。
