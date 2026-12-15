@@ -1,6 +1,6 @@
 # Hi, I'm Aobo Han (Phoenix) 👋
 
-Computer Science undergraduate at **Fudan University** (拔尖强基班), focused on **LLM Agent Engineering** and **Full-Stack Software Systems**.
+Computer Science undergraduate at **Fudan University** (Honors Program / 拔尖班), focused on **LLM Agent Engineering** and **Full-Stack Software Systems**.
 
 I care about building AI applications that are **testable, observable, and honest about their boundaries** — backed by reproducible benchmarks, automated CI, and clean engineering trade-offs.
 
