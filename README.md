@@ -1,53 +1,32 @@
-# Hi, I'm Aobo Han (Phoenix) 👋
+# Aobo Han · 韩奥博 (Phoenix)
 
-Computer Science undergraduate at **Fudan University** (Honors Program / 拔尖班), focused on **LLM Agent Engineering** and **Full-Stack Software Systems**.
+I study computer science at **Fudan University** (Honors Program / 拔尖班). I build AI applications and contribute to Python developer tools. My favorite tests start with a failure: a tool times out, a search finds nothing, or a refactoring stops halfway through.
 
-I care about building AI applications that are **testable, observable, and honest about their boundaries** — backed by reproducible benchmarks, automated CI, and clean engineering trade-offs.
+## Two places to start
 
----
+**[agent-loop-lab](https://github.com/aobo-han/agent-loop-lab) · How does an agent decide when to stop?**
 
-## Selected Projects
+I built a Python agent loop from scratch. Watch a tool compute `6 × 7`, then follow the loop through retries, tool approvals, and SQLite memory. The deterministic examples run without an API key.
 
-### 1. [cat-cat-cat](https://github.com/aobo-han/cat-cat-cat) — Fudan Campus Cat Archive, Community & Open-Set AI Platform
-> Team Lead & Core Full-Stack Developer · 5-person team · Finals Entry
+[Run the examples](https://github.com/aobo-han/agent-loop-lab#run-deterministic-examples) · [Trace the design decisions](https://github.com/aobo-han/agent-loop-lab/blob/main/docs/VERSIONS.md) · [Compare context strategies (v0.12 draft)](https://github.com/aobo-han/agent-loop-lab/blob/9938cb895d6fb01b9a1f0c0ec9cff778252c29ee/docs/RESEARCH_V012.md#exploratory-pilot-and-final-results)
 
-- **Architecture**: `React / Vite` Web + `FastAPI / SQLAlchemy` Backend + `Taro` WeChat Mini-Program + `YOLOv8m / DINOv3` open-set visual recognition.
-- **Engineering & Verification**: Automated CI quality gates, Playwright E2E scenarios, `-48.3%` Web main bundle reduction (`509.79 kB → 263.55 kB`), controlled preprocessing ablations, and holdout evaluation with explicit scope boundaries.
-- **Demo**: [1080p Finals Showcase Release](https://github.com/aobo-han/cat-cat-cat/releases/tag/v2026.12.13-finals-demo)
+**[cat-cat-cat](https://github.com/aobo-han/cat-cat-cat) · What if the cat isn't in the archive?**
 
-### 2. [agent-loop-lab](https://github.com/aobo-han/agent-loop-lab) — Framework-Free, Testable Python Agent Loop (`V0.1 → V0.10`)
-> Independent Project · Python · FastAPI · SQLite · Docker · CI
+Our campus app helps students identify cats and share sightings. It can report an uncertain match or an unknown cat. I led a team of five and worked on the React web app, FastAPI backend, WeChat mini program, and CI.
 
-- Built from scratch without LangChain/LangGraph across 10 incremental, documented layers:
-  - Deterministic loop & explicit stop conditions (`V0.1`)
-  - OpenAI Responses adapter & strict JSON Schema tool validation (`V0.2`)
-  - JSONL evaluation suite, async timeouts/retries & tracing (`V0.3–V0.4`)
-  - FastAPI service, SQLite append-only event history & token-budgeted `ContextManager` (`V0.5–V0.6`)
-  - Session coordination, idempotency journal, side-effect-safe retries, parallel guarded tool batches, approval budgets & explicit long-term memory (`V0.7–V0.10`)
+[Watch the 75-second demo](https://github.com/aobo-han/cat-cat-cat/releases/tag/v2026.12.13-finals-demo) · [My role](https://github.com/aobo-han/cat-cat-cat/blob/main/CONTRIBUTIONS.md) · [Team evaluation on public images](https://github.com/aobo-han/cat-cat-cat/blob/main/docs/validation/REFERENCE_COVERAGE_20261101.md)
 
-### 3. [bidding-game](https://github.com/aobo-han/bidding-game) — Rule-First Multi-Agent Salary Negotiation Coach
-> Competition Prototype · Python · Deterministic Simulation · CI
+## Selected upstream contributions
 
-- Multi-agent HR negotiation simulator prioritizing deterministic game state, strategy trees, and what-if analysis, with optional LLM parsing and recap generation.
+| Project | Merged fix and regression test |
+| --- | --- |
+| [PyCQA / flake8-bugbear](https://github.com/PyCQA/flake8-bugbear/pull/742) | Catch late binding when a closure captures a name assigned in a loop with `:=`. |
+| [python-rope / rope](https://github.com/python-rope/rope/pull/1025) | Undo completed changes in reverse order when a refactoring fails partway through. |
+| [PrismorSec / prismor](https://github.com/PrismorSec/prismor/pull/1286) | Keep a transcript eligible for retry after a transient SQLite write failure. |
+| [awslabs / cli-agent-orchestrator](https://github.com/awslabs/cli-agent-orchestrator/pull/1710) | Return HTTP 501 from the default GET stream when the optional AG-UI dependency is missing. |
 
-### 4. [agent-collab-protocol](https://github.com/aobo-han/agent-collab-protocol) — Public RFC for Human–Agent Shared State
-> Bilingual RFC (`EN / 简体中文`) · MIT
+## More experiments
 
-- Explores a minimal structured protocol (`facts`, `assumptions`, `decisions`, `open questions`, `risks`) for sharing project state across humans and multiple AI agents without dumping raw chat transcripts.
-
----
-
-## Core Tech Stack
-
-- **LLM & Agents**: Agent Loop, Tool Calling, Evaluation, Structured Memory, Multi-Agent Workflows, MCP
-- **Backend & Data**: Python, FastAPI, Flask, SQLAlchemy, Pydantic, SQLite, PostgreSQL, Redis, SSE, pytest
-- **Frontend & Cross-Platform**: TypeScript, React, Vite, Taro (WeChat Mini-Program), Playwright
-- **Engineering**: Git, GitHub Actions CI, Docker, Linux / WSL2
-
----
-
-## Current Focus
-
-```text
-Agent Loop & Guardrails → Deterministic & Live Evals → MCP / RAG → Observability → Production Deployment
-```
+- [bidding-game](https://github.com/aobo-han/bidding-game) — A salary negotiation simulator. Rules drive the game; the what-if panel shows estimates. [Follow one simulated negotiation](https://github.com/aobo-han/bidding-game/blob/main/scripts/run_demo.py#L42).
+- [agent-collab-protocol](https://github.com/aobo-han/agent-collab-protocol) — A bilingual RFC on sharing facts, assumptions, and decisions without sharing private transcripts. [Read the draft](https://github.com/aobo-han/agent-collab-protocol/blob/master/protocol.md) · [中文版](https://github.com/aobo-han/agent-collab-protocol/blob/master/README.zh-CN.md).
+- [Chovy](https://github.com/aobo-han/chovy-hackathon) — A team hackathon prototype that stages a product debate over server-sent events using sample data.
