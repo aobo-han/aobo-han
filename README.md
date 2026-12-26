@@ -8,7 +8,7 @@ I study computer science at **Fudan University** (Honors Program / 拔尖班). I
 
 I built a Python agent loop from scratch. Watch a tool compute `6 × 7`, then follow the loop through retries, tool approvals, and SQLite memory. The deterministic examples run without an API key.
 
-[Run the examples](https://github.com/aobo-han/agent-loop-lab#run-deterministic-examples) · [Trace the design decisions](https://github.com/aobo-han/agent-loop-lab/blob/main/docs/VERSIONS.md) · [Compare context strategies (v0.12 draft)](https://github.com/aobo-han/agent-loop-lab/blob/9938cb895d6fb01b9a1f0c0ec9cff778252c29ee/docs/RESEARCH_V012.md#exploratory-pilot-and-final-results)
+[Run the examples](https://github.com/aobo-han/agent-loop-lab#run-deterministic-examples) · [Trace the design decisions](https://github.com/aobo-han/agent-loop-lab/blob/main/docs/VERSIONS.md) · [Compare context strategies (v0.12)](https://github.com/aobo-han/agent-loop-lab/blob/main/docs/RESEARCH_V012.md#exploratory-pilot-and-final-results) · [Verify results offline](https://github.com/aobo-han/agent-loop-lab/blob/main/docs/experiments/v012-2026-12-15/README.md#offline-check)
 
 **[cat-cat-cat](https://github.com/aobo-han/cat-cat-cat) · What if the cat isn't in the archive?**
 
